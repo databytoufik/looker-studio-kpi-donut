@@ -1,0 +1,24 @@
+{
+  "name": "KPI Donut Chart",
+  "organization": "YOUR_ORGANIZATION_NAME",
+  "description": "A customizable KPI donut chart with center value, label, and icon for Looker Studio",
+  "logoUrl": "https://storage.googleapis.com/YOUR_BUCKET_NAME/icon.svg",
+  "organizationUrl": "https://your-website.com",
+  "supportUrl": "https://your-website.com/support",
+  "privacyPolicyUrl": "https://your-website.com/privacy",
+  "termsOfServiceUrl": "https://your-website.com/terms",
+  "packageUrl": "",
+  "devMode": true,
+  "components": [
+    {
+      "id": "kpiDonut",
+      "name": "KPI Donut",
+      "description": "Donut chart displaying a KPI value with customizable colors, labels, and icons",
+      "iconUrl": "https://storage.googleapis.com/YOUR_BUCKET_NAME/icon.svg",
+      "resource": {
+        "js": "gs://YOUR_BUCKET_NAME/viz.js",
+        "config": "gs://YOUR_BUCKET_NAME/config.json"
+      }
+    }
+  ]
+}

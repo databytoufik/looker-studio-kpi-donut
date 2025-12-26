@@ -1,0 +1,764 @@
+{
+  "data": [
+    {
+      "id": "concepts",
+      "label": "Data",
+      "elements": [
+        {
+          "id": "displayMetric",
+          "label": "Display Value",
+          "type": "METRIC",
+          "options": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "id": "actualMetric",
+          "label": "Actual Value (for donut fill)",
+          "type": "METRIC",
+          "options": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "id": "totalMetric",
+          "label": "Total/Max Value (denominator)",
+          "type": "METRIC",
+          "options": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "id": "labelDimension",
+          "label": "Label (optional)",
+          "type": "DIMENSION",
+          "options": {
+            "min": 0,
+            "max": 1
+          }
+        }
+      ]
+    }
+  ],
+  "style": [
+    {
+      "id": "donut",
+      "label": "Donut Arc",
+      "elements": [
+        {
+          "id": "fillColor",
+          "label": "Fill Color",
+          "type": "FILL_COLOR",
+          "defaultValue": {
+            "color": "#4285F4"
+          }
+        },
+        {
+          "id": "backgroundTransparent",
+          "label": "Transparent Background",
+          "type": "CHECKBOX",
+          "defaultValue": false
+        },
+        {
+          "id": "backgroundColor",
+          "label": "Background Color",
+          "type": "FILL_COLOR",
+          "defaultValue": {
+            "color": "#E8EAED"
+          }
+        },
+        {
+          "id": "strokeWidth",
+          "label": "Ring Thickness",
+          "type": "SELECT_SINGLE",
+          "defaultValue": "20",
+          "options": [
+            {"label": "4", "value": "4"},
+            {"label": "8", "value": "8"},
+            {"label": "12", "value": "12"},
+            {"label": "16", "value": "16"},
+            {"label": "20", "value": "20"},
+            {"label": "24", "value": "24"},
+            {"label": "32", "value": "32"},
+            {"label": "40", "value": "40"}
+          ]
+        },
+        {
+          "id": "arcGap",
+          "label": "Arc Gap (degrees)",
+          "type": "SELECT_SINGLE",
+          "defaultValue": "0",
+          "options": [
+            {"label": "0 (Full circle)", "value": "0"},
+            {"label": "30", "value": "30"},
+            {"label": "60", "value": "60"},
+            {"label": "90", "value": "90"},
+            {"label": "120", "value": "120"},
+            {"label": "150", "value": "150"},
+            {"label": "180", "value": "180"},
+            {"label": "210", "value": "210"},
+            {"label": "240", "value": "240"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "centerValue",
+      "label": "Center Value",
+      "elements": [
+        {
+          "id": "valueFormat",
+          "label": "Number Format",
+          "type": "SELECT_SINGLE",
+          "defaultValue": "number",
+          "options": [
+            {"label": "Number", "value": "number"},
+            {"label": "Currency", "value": "currency"},
+            {"label": "Percent", "value": "percent"}
+          ]
+        },
+        {
+          "id": "currencyCode",
+          "label": "Currency (when format = Currency)",
+          "type": "SELECT_SINGLE",
+          "defaultValue": "USD",
+          "options": [
+            {"label": "$ USD - US Dollar", "value": "USD"},
+            {"label": "€ EUR - Euro", "value": "EUR"},
+            {"label": "£ GBP - British Pound", "value": "GBP"},
+            {"label": "¥ JPY - Japanese Yen", "value": "JPY"},
+            {"label": "¥ CNY - Chinese Yuan", "value": "CNY"},
+            {"label": "₹ INR - Indian Rupee", "value": "INR"},
+            {"label": "₩ KRW - Korean Won", "value": "KRW"},
+            {"label": "CHF - Swiss Franc", "value": "CHF"},
+            {"label": "A$ AUD - Australian Dollar", "value": "AUD"},
+            {"label": "C$ CAD - Canadian Dollar", "value": "CAD"},
+            {"label": "R$ BRL - Brazilian Real", "value": "BRL"},
+            {"label": "kr SEK - Swedish Krona", "value": "SEK"},
+            {"label": "kr NOK - Norwegian Krone", "value": "NOK"},
+            {"label": "kr DKK - Danish Krone", "value": "DKK"},
+            {"label": "zł PLN - Polish Zloty", "value": "PLN"},
+            {"label": "₽ RUB - Russian Ruble", "value": "RUB"},
+            {"label": "MX$ MXN - Mexican Peso", "value": "MXN"},
+            {"label": "S$ SGD - Singapore Dollar", "value": "SGD"},
+            {"label": "HK$ HKD - Hong Kong Dollar", "value": "HKD"},
+            {"label": "NZ$ NZD - New Zealand Dollar", "value": "NZD"},
+            {"label": "R ZAR - South African Rand", "value": "ZAR"},
+            {"label": "₺ TRY - Turkish Lira", "value": "TRY"},
+            {"label": "د.إ AED - UAE Dirham", "value": "AED"},
+            {"label": "﷼ SAR - Saudi Riyal", "value": "SAR"},
+            {"label": "฿ THB - Thai Baht", "value": "THB"}
+          ]
+        },
+        {
+          "id": "decimalPlaces",
+          "label": "Decimal Places",
+          "type": "SELECT_SINGLE",
+          "defaultValue": "auto",
+          "options": [
+            {"label": "Auto", "value": "auto"},
+            {"label": "0", "value": "0"},
+            {"label": "1", "value": "1"},
+            {"label": "2", "value": "2"},
+            {"label": "3", "value": "3"}
+          ]
+        },
+        {
+          "id": "valueColor",
+          "label": "Value Color",
+          "type": "FONT_COLOR",
+          "defaultValue": {
+            "color": "#2C3E50"
+          }
+        },
+        {
+          "id": "valueFontSize",
+          "label": "Value Font Size",
+          "type": "SELECT_SINGLE",
+          "defaultValue": "28",
+          "options": [
+            {"label": "10", "value": "10"},
+            {"label": "12", "value": "12"},
+            {"label": "14", "value": "14"},
+            {"label": "16", "value": "16"},
+            {"label": "18", "value": "18"},
+            {"label": "20", "value": "20"},
+            {"label": "24", "value": "24"},
+            {"label": "28", "value": "28"},
+            {"label": "32", "value": "32"},
+            {"label": "36", "value": "36"},
+            {"label": "48", "value": "48"},
+            {"label": "64", "value": "64"}
+          ]
+        },
+        {
+          "id": "valueFontFamily",
+          "label": "Value Font Family",
+          "type": "FONT_FAMILY",
+          "defaultValue": "Roboto"
+        },
+        {
+          "id": "compactNumbers",
+          "label": "Compact Numbers (1K, 1M, 1B)",
+          "type": "CHECKBOX",
+          "defaultValue": true
+        }
+      ]
+    },
+    {
+      "id": "centerLabel",
+      "label": "Center Label",
+      "elements": [
+        {
+          "id": "labelColor",
+          "label": "Label Color",
+          "type": "FONT_COLOR",
+          "defaultValue": {
+            "color": "#2C3E50"
+          }
+        },
+        {
+          "id": "labelFontSize",
+          "label": "Label Font Size",
+          "type": "SELECT_SINGLE",
+          "defaultValue": "24",
+          "options": [
+            {"label": "8", "value": "8"},
+            {"label": "10", "value": "10"},
+            {"label": "12", "value": "12"},
+            {"label": "14", "value": "14"},
+            {"label": "16", "value": "16"},
+            {"label": "18", "value": "18"},
+            {"label": "20", "value": "20"},
+            {"label": "24", "value": "24"}
+          ]
+        },
+        {
+          "id": "labelFontFamily",
+          "label": "Label Font Family",
+          "type": "FONT_FAMILY",
+          "defaultValue": "Roboto"
+        },
+        {
+          "id": "labelText",
+          "label": "Static Label Text",
+          "type": "TEXTINPUT",
+          "defaultValue": ""
+        }
+      ]
+    },
+    {
+      "id": "icon",
+      "label": "Icon Settings",
+      "elements": [
+        {
+          "id": "showIcon",
+          "label": "Show Icon",
+          "type": "CHECKBOX",
+          "defaultValue": true
+        },
+        {
+          "id": "iconMode",
+          "label": "Icon Mode",
+          "type": "SELECT_SINGLE",
+          "defaultValue": "static",
+          "options": [
+            {"label": "Static (single icon)", "value": "static"},
+            {"label": "Conditional (by threshold)", "value": "conditional"}
+          ]
+        },
+        {
+          "id": "iconSize",
+          "label": "Icon Size",
+          "type": "SELECT_SINGLE",
+          "defaultValue": "28",
+          "options": [
+            {"label": "12", "value": "12"},
+            {"label": "16", "value": "16"},
+            {"label": "20", "value": "20"},
+            {"label": "24", "value": "24"},
+            {"label": "28", "value": "28"},
+            {"label": "32", "value": "32"},
+            {"label": "40", "value": "40"},
+            {"label": "48", "value": "48"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iconStatic",
+      "label": "Static Icon (when mode = Static)",
+      "elements": [
+        {
+          "id": "iconType",
+          "label": "Icon",
+          "type": "SELECT_SINGLE",
+          "defaultValue": "target",
+          "options": [
+            {"label": "None", "value": "none"},
+            {"label": "── STATUS ──", "value": "none"},
+            {"label": "✓ Checkmark", "value": "checkmark"},
+            {"label": "✔ Success", "value": "success"},
+            {"label": "⚠ Warning", "value": "warning"},
+            {"label": "⬡ Alert", "value": "alert"},
+            {"label": "ⓘ Info", "value": "info"},
+            {"label": "✕ Error", "value": "error"},
+            {"label": "? Question", "value": "question"},
+            {"label": "− Minus", "value": "minus"},
+            {"label": "── TRENDS ──", "value": "none"},
+            {"label": "↑ Arrow Up", "value": "arrowUp"},
+            {"label": "↓ Arrow Down", "value": "arrowDown"},
+            {"label": "→ Arrow Right", "value": "arrowRight"},
+            {"label": "📈 Trending Up", "value": "trendingUp"},
+            {"label": "📉 Trending Down", "value": "trendingDown"},
+            {"label": "〰 Activity", "value": "activity"},
+            {"label": "── CHARTS ──", "value": "none"},
+            {"label": "📊 Bar Chart", "value": "barChart"},
+            {"label": "◔ Pie Chart", "value": "pieChart"},
+            {"label": "📈 Line Chart", "value": "chart"},
+            {"label": "── METRICS ──", "value": "none"},
+            {"label": "◐ Gauge", "value": "gauge"},
+            {"label": "◎ Target", "value": "target"},
+            {"label": "% Percent", "value": "percent"},
+            {"label": "── FINANCE ──", "value": "none"},
+            {"label": "$ Dollar", "value": "dollar"},
+            {"label": "💳 Credit Card", "value": "creditCard"},
+            {"label": "👛 Wallet", "value": "wallet"},
+            {"label": "🪙 Coins", "value": "coins"},
+            {"label": "── BUSINESS ──", "value": "none"},
+            {"label": "👤 User", "value": "user"},
+            {"label": "👥 Users", "value": "users"},
+            {"label": "⏱ Clock", "value": "clock"},
+            {"label": "📅 Calendar", "value": "calendar"},
+            {"label": "💼 Briefcase", "value": "briefcase"},
+            {"label": "☰ List", "value": "list"},
+            {"label": "── COMMUNICATION ──", "value": "none"},
+            {"label": "✉ Mail", "value": "mail"},
+            {"label": "🔔 Bell", "value": "bell"},
+            {"label": "📞 Phone", "value": "phone"},
+            {"label": "💬 Message", "value": "message"},
+            {"label": "── NAVIGATION ──", "value": "none"},
+            {"label": "🏠 Home", "value": "home"},
+            {"label": "⚙ Settings", "value": "settings"},
+            {"label": "🔍 Search", "value": "search"},
+            {"label": "🌐 Globe", "value": "globe"},
+            {"label": "🔖 Bookmark", "value": "bookmark"},
+            {"label": "── DATA ──", "value": "none"},
+            {"label": "🗄 Database", "value": "database"},
+            {"label": "☁ Cloud", "value": "cloud"},
+            {"label": "📁 Folder", "value": "folder"},
+            {"label": "── ACTIONS ──", "value": "none"},
+            {"label": "↻ Refresh", "value": "refresh"},
+            {"label": "↓ Download", "value": "download"},
+            {"label": "↑ Upload", "value": "upload"},
+            {"label": "▶ Play", "value": "play"},
+            {"label": "⏸ Pause", "value": "pause"},
+            {"label": "── OBJECTS ──", "value": "none"},
+            {"label": "🎁 Gift", "value": "gift"},
+            {"label": "📦 Package", "value": "package"},
+            {"label": "🚚 Truck", "value": "truck"},
+            {"label": "── ACHIEVEMENT ──", "value": "none"},
+            {"label": "★ Star", "value": "star"},
+            {"label": "🏆 Trophy", "value": "trophy"},
+            {"label": "🥇 Medal", "value": "medal"},
+            {"label": "👑 Crown", "value": "crown"},
+            {"label": "🎖 Award", "value": "award"},
+            {"label": "⚑ Flag", "value": "flag"},
+            {"label": "⚡ Lightning", "value": "lightning"},
+            {"label": "🔋 Battery", "value": "zap"},
+            {"label": "🚀 Rocket", "value": "rocket"},
+            {"label": "🔥 Fire", "value": "fire"},
+            {"label": "🛡 Shield", "value": "shield"},
+            {"label": "── FEEDBACK ──", "value": "none"},
+            {"label": "♥ Heart", "value": "heart"},
+            {"label": "👍 Thumbs Up", "value": "thumbsUp"},
+            {"label": "👎 Thumbs Down", "value": "thumbsDown"},
+            {"label": "── SECURITY ──", "value": "none"},
+            {"label": "🔒 Lock", "value": "lock"},
+            {"label": "👁 Eye", "value": "eye"}
+          ]
+        },
+        {
+          "id": "iconColor",
+          "label": "Color",
+          "type": "FILL_COLOR",
+          "defaultValue": {
+            "color": "#4285F4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "iconConditional",
+      "label": "Conditional Icon (when mode = Conditional)",
+      "elements": [
+        {
+          "id": "thresholdValue",
+          "label": "Threshold Value",
+          "type": "TEXTINPUT",
+          "defaultValue": "0"
+        },
+        {
+          "id": "iconAbove",
+          "label": "Above: Icon",
+          "type": "SELECT_SINGLE",
+          "defaultValue": "arrowUp",
+          "options": [
+            {"label": "None", "value": "none"},
+            {"label": "✓ Checkmark", "value": "checkmark"},
+            {"label": "✔ Success", "value": "success"},
+            {"label": "⚠ Warning", "value": "warning"},
+            {"label": "⬡ Alert", "value": "alert"},
+            {"label": "ⓘ Info", "value": "info"},
+            {"label": "✕ Error", "value": "error"},
+            {"label": "? Question", "value": "question"},
+            {"label": "− Minus", "value": "minus"},
+            {"label": "↑ Arrow Up", "value": "arrowUp"},
+            {"label": "↓ Arrow Down", "value": "arrowDown"},
+            {"label": "→ Arrow Right", "value": "arrowRight"},
+            {"label": "📈 Trending Up", "value": "trendingUp"},
+            {"label": "📉 Trending Down", "value": "trendingDown"},
+            {"label": "〰 Activity", "value": "activity"},
+            {"label": "📊 Bar Chart", "value": "barChart"},
+            {"label": "◔ Pie Chart", "value": "pieChart"},
+            {"label": "📈 Line Chart", "value": "chart"},
+            {"label": "◐ Gauge", "value": "gauge"},
+            {"label": "◎ Target", "value": "target"},
+            {"label": "% Percent", "value": "percent"},
+            {"label": "$ Dollar", "value": "dollar"},
+            {"label": "💳 Credit Card", "value": "creditCard"},
+            {"label": "👛 Wallet", "value": "wallet"},
+            {"label": "🪙 Coins", "value": "coins"},
+            {"label": "👤 User", "value": "user"},
+            {"label": "👥 Users", "value": "users"},
+            {"label": "⏱ Clock", "value": "clock"},
+            {"label": "📅 Calendar", "value": "calendar"},
+            {"label": "💼 Briefcase", "value": "briefcase"},
+            {"label": "☰ List", "value": "list"},
+            {"label": "✉ Mail", "value": "mail"},
+            {"label": "🔔 Bell", "value": "bell"},
+            {"label": "📞 Phone", "value": "phone"},
+            {"label": "💬 Message", "value": "message"},
+            {"label": "🏠 Home", "value": "home"},
+            {"label": "⚙ Settings", "value": "settings"},
+            {"label": "🔍 Search", "value": "search"},
+            {"label": "🌐 Globe", "value": "globe"},
+            {"label": "🔖 Bookmark", "value": "bookmark"},
+            {"label": "🗄 Database", "value": "database"},
+            {"label": "☁ Cloud", "value": "cloud"},
+            {"label": "📁 Folder", "value": "folder"},
+            {"label": "↻ Refresh", "value": "refresh"},
+            {"label": "↓ Download", "value": "download"},
+            {"label": "↑ Upload", "value": "upload"},
+            {"label": "▶ Play", "value": "play"},
+            {"label": "⏸ Pause", "value": "pause"},
+            {"label": "🎁 Gift", "value": "gift"},
+            {"label": "📦 Package", "value": "package"},
+            {"label": "🚚 Truck", "value": "truck"},
+            {"label": "★ Star", "value": "star"},
+            {"label": "🏆 Trophy", "value": "trophy"},
+            {"label": "🥇 Medal", "value": "medal"},
+            {"label": "👑 Crown", "value": "crown"},
+            {"label": "🎖 Award", "value": "award"},
+            {"label": "⚑ Flag", "value": "flag"},
+            {"label": "⚡ Lightning", "value": "lightning"},
+            {"label": "🔋 Battery", "value": "zap"},
+            {"label": "🚀 Rocket", "value": "rocket"},
+            {"label": "🔥 Fire", "value": "fire"},
+            {"label": "🛡 Shield", "value": "shield"},
+            {"label": "♥ Heart", "value": "heart"},
+            {"label": "👍 Thumbs Up", "value": "thumbsUp"},
+            {"label": "👎 Thumbs Down", "value": "thumbsDown"},
+            {"label": "🔒 Lock", "value": "lock"},
+            {"label": "👁 Eye", "value": "eye"}
+          ]
+        },
+        {
+          "id": "colorAbove",
+          "label": "Above: Color",
+          "type": "FILL_COLOR",
+          "defaultValue": {
+            "color": "#34A853"
+          }
+        },
+        {
+          "id": "iconBelow",
+          "label": "Below: Icon",
+          "type": "SELECT_SINGLE",
+          "defaultValue": "arrowDown",
+          "options": [
+            {"label": "None", "value": "none"},
+            {"label": "✓ Checkmark", "value": "checkmark"},
+            {"label": "✔ Success", "value": "success"},
+            {"label": "⚠ Warning", "value": "warning"},
+            {"label": "⬡ Alert", "value": "alert"},
+            {"label": "ⓘ Info", "value": "info"},
+            {"label": "✕ Error", "value": "error"},
+            {"label": "? Question", "value": "question"},
+            {"label": "− Minus", "value": "minus"},
+            {"label": "↑ Arrow Up", "value": "arrowUp"},
+            {"label": "↓ Arrow Down", "value": "arrowDown"},
+            {"label": "→ Arrow Right", "value": "arrowRight"},
+            {"label": "📈 Trending Up", "value": "trendingUp"},
+            {"label": "📉 Trending Down", "value": "trendingDown"},
+            {"label": "〰 Activity", "value": "activity"},
+            {"label": "📊 Bar Chart", "value": "barChart"},
+            {"label": "◔ Pie Chart", "value": "pieChart"},
+            {"label": "📈 Line Chart", "value": "chart"},
+            {"label": "◐ Gauge", "value": "gauge"},
+            {"label": "◎ Target", "value": "target"},
+            {"label": "% Percent", "value": "percent"},
+            {"label": "$ Dollar", "value": "dollar"},
+            {"label": "💳 Credit Card", "value": "creditCard"},
+            {"label": "👛 Wallet", "value": "wallet"},
+            {"label": "🪙 Coins", "value": "coins"},
+            {"label": "👤 User", "value": "user"},
+            {"label": "👥 Users", "value": "users"},
+            {"label": "⏱ Clock", "value": "clock"},
+            {"label": "📅 Calendar", "value": "calendar"},
+            {"label": "💼 Briefcase", "value": "briefcase"},
+            {"label": "☰ List", "value": "list"},
+            {"label": "✉ Mail", "value": "mail"},
+            {"label": "🔔 Bell", "value": "bell"},
+            {"label": "📞 Phone", "value": "phone"},
+            {"label": "💬 Message", "value": "message"},
+            {"label": "🏠 Home", "value": "home"},
+            {"label": "⚙ Settings", "value": "settings"},
+            {"label": "🔍 Search", "value": "search"},
+            {"label": "🌐 Globe", "value": "globe"},
+            {"label": "🔖 Bookmark", "value": "bookmark"},
+            {"label": "🗄 Database", "value": "database"},
+            {"label": "☁ Cloud", "value": "cloud"},
+            {"label": "📁 Folder", "value": "folder"},
+            {"label": "↻ Refresh", "value": "refresh"},
+            {"label": "↓ Download", "value": "download"},
+            {"label": "↑ Upload", "value": "upload"},
+            {"label": "▶ Play", "value": "play"},
+            {"label": "⏸ Pause", "value": "pause"},
+            {"label": "🎁 Gift", "value": "gift"},
+            {"label": "📦 Package", "value": "package"},
+            {"label": "🚚 Truck", "value": "truck"},
+            {"label": "★ Star", "value": "star"},
+            {"label": "🏆 Trophy", "value": "trophy"},
+            {"label": "🥇 Medal", "value": "medal"},
+            {"label": "👑 Crown", "value": "crown"},
+            {"label": "🎖 Award", "value": "award"},
+            {"label": "⚑ Flag", "value": "flag"},
+            {"label": "⚡ Lightning", "value": "lightning"},
+            {"label": "🔋 Battery", "value": "zap"},
+            {"label": "🚀 Rocket", "value": "rocket"},
+            {"label": "🔥 Fire", "value": "fire"},
+            {"label": "🛡 Shield", "value": "shield"},
+            {"label": "♥ Heart", "value": "heart"},
+            {"label": "👍 Thumbs Up", "value": "thumbsUp"},
+            {"label": "👎 Thumbs Down", "value": "thumbsDown"},
+            {"label": "🔒 Lock", "value": "lock"},
+            {"label": "👁 Eye", "value": "eye"}
+          ]
+        },
+        {
+          "id": "colorBelow",
+          "label": "Below: Color",
+          "type": "FILL_COLOR",
+          "defaultValue": {
+            "color": "#EA4335"
+          }
+        },
+        {
+          "id": "iconEqual",
+          "label": "Equal: Icon",
+          "type": "SELECT_SINGLE",
+          "defaultValue": "none",
+          "options": [
+            {"label": "None", "value": "none"},
+            {"label": "✓ Checkmark", "value": "checkmark"},
+            {"label": "✔ Success", "value": "success"},
+            {"label": "⚠ Warning", "value": "warning"},
+            {"label": "⬡ Alert", "value": "alert"},
+            {"label": "ⓘ Info", "value": "info"},
+            {"label": "✕ Error", "value": "error"},
+            {"label": "? Question", "value": "question"},
+            {"label": "− Minus", "value": "minus"},
+            {"label": "↑ Arrow Up", "value": "arrowUp"},
+            {"label": "↓ Arrow Down", "value": "arrowDown"},
+            {"label": "→ Arrow Right", "value": "arrowRight"},
+            {"label": "📈 Trending Up", "value": "trendingUp"},
+            {"label": "📉 Trending Down", "value": "trendingDown"},
+            {"label": "〰 Activity", "value": "activity"},
+            {"label": "📊 Bar Chart", "value": "barChart"},
+            {"label": "◔ Pie Chart", "value": "pieChart"},
+            {"label": "📈 Line Chart", "value": "chart"},
+            {"label": "◐ Gauge", "value": "gauge"},
+            {"label": "◎ Target", "value": "target"},
+            {"label": "% Percent", "value": "percent"},
+            {"label": "$ Dollar", "value": "dollar"},
+            {"label": "💳 Credit Card", "value": "creditCard"},
+            {"label": "👛 Wallet", "value": "wallet"},
+            {"label": "🪙 Coins", "value": "coins"},
+            {"label": "👤 User", "value": "user"},
+            {"label": "👥 Users", "value": "users"},
+            {"label": "⏱ Clock", "value": "clock"},
+            {"label": "📅 Calendar", "value": "calendar"},
+            {"label": "💼 Briefcase", "value": "briefcase"},
+            {"label": "☰ List", "value": "list"},
+            {"label": "✉ Mail", "value": "mail"},
+            {"label": "🔔 Bell", "value": "bell"},
+            {"label": "📞 Phone", "value": "phone"},
+            {"label": "💬 Message", "value": "message"},
+            {"label": "🏠 Home", "value": "home"},
+            {"label": "⚙ Settings", "value": "settings"},
+            {"label": "🔍 Search", "value": "search"},
+            {"label": "🌐 Globe", "value": "globe"},
+            {"label": "🔖 Bookmark", "value": "bookmark"},
+            {"label": "🗄 Database", "value": "database"},
+            {"label": "☁ Cloud", "value": "cloud"},
+            {"label": "📁 Folder", "value": "folder"},
+            {"label": "↻ Refresh", "value": "refresh"},
+            {"label": "↓ Download", "value": "download"},
+            {"label": "↑ Upload", "value": "upload"},
+            {"label": "▶ Play", "value": "play"},
+            {"label": "⏸ Pause", "value": "pause"},
+            {"label": "🎁 Gift", "value": "gift"},
+            {"label": "📦 Package", "value": "package"},
+            {"label": "🚚 Truck", "value": "truck"},
+            {"label": "★ Star", "value": "star"},
+            {"label": "🏆 Trophy", "value": "trophy"},
+            {"label": "🥇 Medal", "value": "medal"},
+            {"label": "👑 Crown", "value": "crown"},
+            {"label": "🎖 Award", "value": "award"},
+            {"label": "⚑ Flag", "value": "flag"},
+            {"label": "⚡ Lightning", "value": "lightning"},
+            {"label": "🔋 Battery", "value": "zap"},
+            {"label": "🚀 Rocket", "value": "rocket"},
+            {"label": "🔥 Fire", "value": "fire"},
+            {"label": "🛡 Shield", "value": "shield"},
+            {"label": "♥ Heart", "value": "heart"},
+            {"label": "👍 Thumbs Up", "value": "thumbsUp"},
+            {"label": "👎 Thumbs Down", "value": "thumbsDown"},
+            {"label": "🔒 Lock", "value": "lock"},
+            {"label": "👁 Eye", "value": "eye"}
+          ]
+        },
+        {
+          "id": "colorEqual",
+          "label": "Equal: Color",
+          "type": "FILL_COLOR",
+          "defaultValue": {
+            "color": "#FBBC04"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tooltip",
+      "label": "Tooltip",
+      "elements": [
+        {
+          "id": "showTooltip",
+          "label": "Show Tooltip on Hover",
+          "type": "CHECKBOX",
+          "defaultValue": false
+        },
+        {
+          "id": "tooltipContent",
+          "label": "Tooltip Content",
+          "type": "SELECT_SINGLE",
+          "defaultValue": "both",
+          "options": [
+            {"label": "Value Only", "value": "value"},
+            {"label": "Percentage Only", "value": "percent"},
+            {"label": "Value & Percentage", "value": "both"}
+          ]
+        },
+        {
+          "id": "tooltipValueFormat",
+          "label": "Value Format",
+          "type": "SELECT_SINGLE",
+          "defaultValue": "number",
+          "options": [
+            {"label": "Number", "value": "number"},
+            {"label": "Currency", "value": "currency"},
+            {"label": "Percent", "value": "percent"}
+          ]
+        },
+        {
+          "id": "tooltipCurrencyCode",
+          "label": "Currency (when format = Currency)",
+          "type": "SELECT_SINGLE",
+          "defaultValue": "USD",
+          "options": [
+            {"label": "$ USD - US Dollar", "value": "USD"},
+            {"label": "€ EUR - Euro", "value": "EUR"},
+            {"label": "£ GBP - British Pound", "value": "GBP"},
+            {"label": "¥ JPY - Japanese Yen", "value": "JPY"},
+            {"label": "¥ CNY - Chinese Yuan", "value": "CNY"},
+            {"label": "₹ INR - Indian Rupee", "value": "INR"},
+            {"label": "₩ KRW - Korean Won", "value": "KRW"},
+            {"label": "CHF - Swiss Franc", "value": "CHF"},
+            {"label": "A$ AUD - Australian Dollar", "value": "AUD"},
+            {"label": "C$ CAD - Canadian Dollar", "value": "CAD"},
+            {"label": "R$ BRL - Brazilian Real", "value": "BRL"},
+            {"label": "kr SEK - Swedish Krona", "value": "SEK"},
+            {"label": "kr NOK - Norwegian Krone", "value": "NOK"},
+            {"label": "kr DKK - Danish Krone", "value": "DKK"},
+            {"label": "zł PLN - Polish Zloty", "value": "PLN"},
+            {"label": "₽ RUB - Russian Ruble", "value": "RUB"},
+            {"label": "MX$ MXN - Mexican Peso", "value": "MXN"},
+            {"label": "S$ SGD - Singapore Dollar", "value": "SGD"},
+            {"label": "HK$ HKD - Hong Kong Dollar", "value": "HKD"},
+            {"label": "NZ$ NZD - New Zealand Dollar", "value": "NZD"},
+            {"label": "R ZAR - South African Rand", "value": "ZAR"},
+            {"label": "₺ TRY - Turkish Lira", "value": "TRY"},
+            {"label": "د.إ AED - UAE Dirham", "value": "AED"},
+            {"label": "﷼ SAR - Saudi Riyal", "value": "SAR"},
+            {"label": "฿ THB - Thai Baht", "value": "THB"}
+          ]
+        },
+        {
+          "id": "tooltipDecimalPlaces",
+          "label": "Decimal Places",
+          "type": "SELECT_SINGLE",
+          "defaultValue": "0",
+          "options": [
+            {"label": "Auto", "value": "auto"},
+            {"label": "0", "value": "0"},
+            {"label": "1", "value": "1"},
+            {"label": "2", "value": "2"},
+            {"label": "3", "value": "3"}
+          ]
+        },
+        {
+          "id": "tooltipFilledLabel",
+          "label": "Filled Arc Label",
+          "type": "TEXTINPUT",
+          "defaultValue": ""
+        },
+        {
+          "id": "tooltipRemainingLabel",
+          "label": "Remaining Arc Label",
+          "type": "TEXTINPUT",
+          "defaultValue": "Remaining"
+        },
+        {
+          "id": "tooltipBackground",
+          "label": "Background Color",
+          "type": "FILL_COLOR",
+          "defaultValue": {
+            "color": "#2C3E50"
+          }
+        },
+        {
+          "id": "tooltipTextColor",
+          "label": "Text Color",
+          "type": "FONT_COLOR",
+          "defaultValue": {
+            "color": "#FFFFFF"
+          }
+        }
+      ]
+    }
+  ]
+}
